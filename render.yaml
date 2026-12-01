@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: jariri-clinic-and-maternity-home
+    runtime: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: CLINIC_TIMEZONE
+        value: Africa/Lagos
+      - key: CLINIC_CURRENCY
+        value: NGN
+      - key: SESSION_SECRET
+        generateValue: true
