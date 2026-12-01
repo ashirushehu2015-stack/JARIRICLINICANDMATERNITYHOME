@@ -382,7 +382,7 @@ export const StaffPage: React.FC<StaffPageProps> = ({ currentUser }) => {
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-bold text-slate-900 tracking-tight">Staff Administration & Security</h1>
               <span className="px-2 py-0.5 rounded bg-blue-50 text-[#0047AB] border border-blue-200 text-[10px] font-bold uppercase tracking-wide">
-                AL-EMAN CLINIC & MATERNITY HOME
+                JARIRI CLINIC & MATERNITY HOME
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -1138,7 +1138,7 @@ export const StaffPage: React.FC<StaffPageProps> = ({ currentUser }) => {
                     required
                     value={createForm.email}
                     onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
-                    placeholder="chiamaka@capstone.ng"
+                    placeholder="chiamaka@jaririclinic.ng"
                     className="w-full p-2 border rounded-lg border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                   />
                 </div>

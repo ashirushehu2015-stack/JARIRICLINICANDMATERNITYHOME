@@ -447,10 +447,10 @@ function seedInitialData() {
   const settingsCount = db.prepare('SELECT COUNT(*) as c FROM clinic_settings').get() as { c: number };
   if (settingsCount.c === 0) {
     const defaultSettings: [string, string][] = [
-      ['clinic_name', 'AL-EMAN CLINIC AND MATERNITY HOME'],
+      ['clinic_name', 'JARIRI CLINIC AND MATERNITY HOME'],
       ['clinic_phone', '08069452164, 07066694834'],
-      ['clinic_email', 'info@alemanclinic.ng'],
-      ['clinic_address', 'NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE'],
+      ['clinic_email', 'info@jaririclinic.ng'],
+      ['clinic_address', 'SABON FEGI, MAYANCHI'],
       ['currency_code', 'NGN'],
       ['currency_symbol', '₦'],
       ['timezone', 'Africa/Lagos'],
@@ -463,8 +463,9 @@ function seedInitialData() {
       ins.run(k, v, now);
     }
   } else {
-    db.prepare("UPDATE clinic_settings SET value = 'AL-EMAN CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name'").run();
-    db.prepare("UPDATE clinic_settings SET value = 'NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE' WHERE key = 'clinic_address'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'SABON FEGI, MAYANCHI' WHERE key = 'clinic_address'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'info@jaririclinic.ng' WHERE key = 'clinic_email' AND value = 'info@alemanclinic.ng'").run();
     db.prepare("UPDATE clinic_settings SET value = '08069452164, 07066694834' WHERE key = 'clinic_phone'").run();
   }
 

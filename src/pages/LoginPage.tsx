@@ -156,12 +156,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <span className="w-2 h-2 rounded-full bg-[#FFC72C] animate-ping" />
             <span className="text-[#FFC72C] font-semibold uppercase">Operational 24/7</span>
             <span className="text-blue-400/60">|</span>
-            <span className="text-white font-medium">AL-EMAN EMR V3.4</span>
+            <span className="text-white font-medium">JARIRI EMR V3.4</span>
           </div>
 
           <div className="hidden md:flex items-center gap-1.5 text-blue-300/80 text-[11px] pl-3 border-l border-blue-900/60 font-sans">
             <MapPin className="w-3 h-3 text-[#FFC72C]" />
-            <span>No. 19 Gulma Road, Argungu, Kebbi State</span>
+            <span>Sabon Fegi, Mayanchi</span>
           </div>
         </div>
 
@@ -228,9 +228,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 </div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-xl bg-blue-950/70 border border-blue-700/50 backdrop-blur-xs">
-                <div className="text-sm sm:text-base font-bold text-[#FFC72C]">Argungu</div>
+                <div className="text-sm sm:text-base font-bold text-[#FFC72C]">Sabon Fegi</div>
                 <div className="text-[9px] sm:text-[10px] text-blue-200 uppercase tracking-wider font-medium">
-                  Kebbi State
+                  Mayanchi
                 </div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-xl bg-blue-950/70 border border-blue-700/50 backdrop-blur-xs">
@@ -272,7 +272,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <div className="flex items-center gap-1.5">
               <Building className="w-3.5 h-3.5 text-[#FFC72C] shrink-0" />
               <span className="font-semibold text-white tracking-wide uppercase font-mono text-[10px] sm:text-[11px]">
-                NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE
+                SABON FEGI, MAYANCHI
               </span>
             </div>
             
@@ -476,9 +476,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
           {/* Bottom card footer */}
           <div className="mt-2 text-center text-[10px] text-slate-500">
-            <span className="font-semibold text-slate-700">Copyright @ MIT Capstone Project</span>
+            <span className="font-semibold text-slate-700">JARIRI CLINIC AND MATERNITY HOME</span>
             <span className="mx-1 text-slate-400">·</span>
-            <span>AL-EMAN CLINIC AND MATERNITY HOME</span>
+            <span>Sabon Fegi, Mayanchi</span>
           </div>
 
         </div>
@@ -490,12 +490,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       {/* ============================================================== */}
       <footer className="h-7 shrink-0 px-3 sm:px-6 bg-[#010814] border-t border-blue-900/60 flex items-center justify-between text-[10px] text-slate-400 z-20">
         <div>
-          © {new Date().getFullYear()} AL-EMAN CLINIC AND MATERNITY HOME · No. 19 Gulma Road, Argungu, Kebbi State
+          © {new Date().getFullYear()} JARIRI CLINIC AND MATERNITY HOME · Sabon Fegi, Mayanchi
         </div>
         <div className="hidden sm:flex items-center gap-2">
           <span className="text-[#FFC72C] font-semibold">Hospital EMR &amp; Maternity System</span>
           <span className="text-slate-600">|</span>
-          <span>Argungu Municipal Facility</span>
+          <span>Mayanchi Facility</span>
         </div>
       </footer>
 

@@ -84,7 +84,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AL-EMAN CLINIC AND MATERNITY HOME active on http://0.0.0.0:${PORT}`);
+    console.log(`JARIRI CLINIC AND MATERNITY HOME active on http://0.0.0.0:${PORT}`);
   });
 }
 

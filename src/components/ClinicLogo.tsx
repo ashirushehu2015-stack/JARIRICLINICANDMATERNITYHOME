@@ -11,7 +11,7 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
   className = '',
   showTagline = true
 }) => {
-  // Exact Brand Colors from the Al-Eman Logo:
+  // Exact Brand Colors for the Jariri Clinic Logo:
   // Primary Royal Blue: #0047AB / #0B4DA2 / #003D99
   // Bright Golden Yellow: #FFC72C / #F5A623
   // Pure White: #FFFFFF
@@ -58,10 +58,10 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
         </div>
         <div className="leading-tight">
           <div className="font-black text-sm tracking-tight text-slate-900 font-sans">
-            AL-EMAN <span className="text-[#0047AB] font-bold">CLINIC & MATERNITY HOME</span>
+            JARIRI <span className="text-[#0047AB] font-bold">CLINIC & MATERNITY HOME</span>
           </div>
           <div className="text-[10px] text-slate-500 font-medium tracking-wide">
-            No. 19 Gulma Road, Argungu, Kebbi State
+            Sabon Fegi, Mayanchi
           </div>
         </div>
       </div>
@@ -90,13 +90,13 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
 
           <text className="font-black text-[12px] fill-white uppercase tracking-wider font-sans">
             <textPath href="#iconArcTop" startOffset="50%" textAnchor="middle">
-              AL-EMAN HOSPITAL
+              JARIRI CLINIC
             </textPath>
           </text>
 
           <text className="font-bold text-[11px] fill-white uppercase tracking-widest font-sans">
             <textPath href="#iconArcBottom" startOffset="50%" textAnchor="middle">
-              • ARGUNGU •
+              • MAYANCHI •
             </textPath>
           </text>
 
@@ -270,20 +270,20 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
           ))}
 
           {/* ============================================================== */}
-          {/* 2. ARCUATE TYPOGRAPHY: EXACT AL-EMAN HOSPITAL & ARGUNGU         */}
+          {/* 2. ARCUATE TYPOGRAPHY: JARIRI CLINIC & MAYANCHI             */}
           {/* ============================================================== */}
           
-          {/* Top Arc Text: AL-EMAN HOSPITAL (White, Bold, Uppercase) */}
+          {/* Top Arc Text: JARIRI CLINIC (White, Bold, Uppercase) */}
           <text className="font-black tracking-[0.25em] text-[20px] fill-white uppercase drop-shadow font-sans">
             <textPath href="#masterTopArc" startOffset="50%" textAnchor="middle">
-              ★ AL-EMAN HOSPITAL ★
+              ★ JARIRI CLINIC ★
             </textPath>
           </text>
 
-          {/* Bottom Arc Text: ARGUNGU (White, Bold, Uppercase) */}
+          {/* Bottom Arc Text: MAYANCHI (White, Bold, Uppercase) */}
           <text className="font-bold tracking-[0.35em] text-[17px] fill-white uppercase drop-shadow font-sans">
             <textPath href="#masterBottomArc" startOffset="50%" textAnchor="middle">
-              • ARGUNGU •
+              • MAYANCHI •
             </textPath>
           </text>
 
@@ -539,7 +539,7 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
               : 'text-2xl sm:text-3xl lg:text-4xl'
           } font-black tracking-tight text-white font-sans drop-shadow-md leading-tight`}
         >
-          AL-EMAN <span className="text-[#FFC72C] drop-shadow-sm">CLINIC &amp; MATERNITY HOME</span>
+          JARIRI <span className="text-[#FFC72C] drop-shadow-sm">CLINIC &amp; MATERNITY HOME</span>
         </h1>
         
         {/* Physical Address Banner */}
@@ -550,7 +550,7 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#FFC72C] shrink-0 animate-pulse" />
           <span className="font-bold tracking-wide uppercase font-mono text-white">
-            NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE
+            SABON FEGI, MAYANCHI
           </span>
         </div>
 

@@ -1,6 +1,6 @@
-# CAPSTONE CLINIC SYSTEM
+# JARIRI CLINIC AND MATERNITY HOME
 
-Enterprise-grade, secure, staff-only Clinic Information & Management System designed for hospital outpatient and specialist clinical workflows.
+Sabon Fegi, Mayanchi — Enterprise-grade, secure, staff-only Clinic Information & Management System designed for hospital outpatient and specialist clinical workflows.
 
 ---
 

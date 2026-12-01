@@ -478,7 +478,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                   </span>
                 </div>
                 <p className="text-xs text-emerald-50/90 mt-1 max-w-2xl leading-relaxed">
-                  Every registered clinical, maternity, laboratory, ultrasound imaging, inpatient ward, and consultation service in AL-EMAN CLINIC AND MATERNITY HOME is live and available for doctor ordering, clinical documentation, and automated cashier billing.
+                  Every registered clinical, maternity, laboratory, ultrasound imaging, inpatient ward, and consultation service in JARIRI CLINIC AND MATERNITY HOME is live and available for doctor ordering, clinical documentation, and automated cashier billing.
                 </p>
               </div>
             </div>
@@ -582,7 +582,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
             <div className="p-4 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Institutional Service & Tariff Directory</h3>
-                <p className="text-xs text-slate-500">Official fee schedule for Al-Eman Clinic and Maternity Home</p>
+                <p className="text-xs text-slate-500">Official fee schedule for Jariri Clinic and Maternity Home</p>
               </div>
               <span className="text-xs font-semibold text-slate-600">
                 Showing {servicesList.filter((s) => {

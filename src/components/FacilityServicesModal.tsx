@@ -34,10 +34,10 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                Al-Eman Clinical Services &amp; Facility Directory
+                Jariri Clinical Services &amp; Facility Directory
               </h2>
               <p className="text-xs text-blue-200">
-                No. 19 Gulma Road, Argungu, Kebbi State · 24/7 Operational Facility
+                Sabon Fegi, Mayanchi · 24/7 Operational Facility
               </p>
             </div>
           </div>
@@ -168,7 +168,7 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
               <MapPin className="w-5 h-5 text-[#FFC72C] shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs font-bold text-white uppercase tracking-wider">Facility Address</div>
-                <div className="text-xs text-slate-200 mt-0.5">No. 19 Gulma Road, Argungu, Kebbi State, Nigeria</div>
+                <div className="text-xs text-slate-200 mt-0.5">Sabon Fegi, Mayanchi, Nigeria</div>
                 <div className="text-[11px] text-slate-400 mt-1">Dedicated emergency entrance &amp; ambulance bay</div>
               </div>
             </div>
@@ -187,7 +187,7 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
 
         {/* Modal Footer */}
         <div className="bg-slate-950 px-6 py-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 shrink-0">
-          <div>© {new Date().getFullYear()} Al-Eman Clinic &amp; Maternity Home</div>
+          <div>© {new Date().getFullYear()} Jariri Clinic &amp; Maternity Home</div>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition-colors cursor-pointer"
