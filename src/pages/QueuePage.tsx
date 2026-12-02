@@ -588,7 +588,7 @@ export const QueuePage: React.FC<QueuePageProps> = ({ user, onSelectVisit }) => 
                   className="w-full p-2 border rounded-lg border-slate-300 bg-white"
                 >
                   <option value="usr_doc_01">Dr. Adeyemi Alabi, MBBS, FWACP (Internal Medicine)</option>
-                  <option value="usr_admin_01">Dr. Kelechi Nwosu, MD (Chief Consultant)</option>
+                  <option value="usr_admin_01">Dr. Yahaya Mayanchi, MD (Chief Consultant)</option>
                 </select>
               </div>
 

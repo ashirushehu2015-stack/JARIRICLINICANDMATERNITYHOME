@@ -15,7 +15,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout, onSwitchUser }) 
   const [showNotifs, setShowNotifs] = useState(false);
 
   const demoAccounts = [
-    { username: 'admin', role: 'System Admin', name: 'Dr. Kelechi Nwosu', dept: 'Administration' },
+    { username: 'admin', role: 'System Admin', name: 'Dr. Yahaya Mayanchi', dept: 'Administration' },
     { username: 'dr.adeyemi', role: 'Doctor/Clinician', name: 'Dr. Adeyemi Alabi', dept: 'Outpatient & Internal Med' },
     { username: 'nurse.funke', role: 'Staff Nurse', name: 'RN Funke Adeleke', dept: 'Nursing & Triage' },
     { username: 'pharm.ibrahim', role: 'Pharmacist', name: 'Pharm. Ibrahim Bello', dept: 'Pharmacy & Formulary' },

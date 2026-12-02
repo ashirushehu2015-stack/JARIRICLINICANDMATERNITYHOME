@@ -38,7 +38,7 @@ All initial demonstration accounts use the password: `ClinicPass@2026`
 
 | Username | Name | Role | Clinical Department |
 | :--- | :--- | :--- | :--- |
-| `admin` | Dr. Kelechi Nwosu | System Administrator | Administration & Executive |
+| `admin` | Dr. Yahaya Mayanchi | System Administrator | Administration & Executive |
 | `dr.adeyemi` | Dr. Adeyemi Alabi, MBBS, FWACP | Doctor / Clinician | General Outpatient & Internal Medicine |
 | `nurse.funke` | RN Funke Adeleke | Staff Nurse | Nursing & Triage |
 | `pharm.ibrahim`| Pharm. Ibrahim Bello, B.Pharm | Pharmacist | Pharmacy & Formulary |

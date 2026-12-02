@@ -59,7 +59,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
   const demoPresets = [
     {
-      label: 'Dr. Kelechi Nwosu',
+      label: 'Dr. Yahaya Mayanchi',
       user: 'admin',
       role: 'System Admin',
       dept: 'Chief Medical Directorate',

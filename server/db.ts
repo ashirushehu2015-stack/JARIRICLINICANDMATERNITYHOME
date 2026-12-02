@@ -478,7 +478,7 @@ function seedInitialData() {
         id: 'usr_admin_01',
         email: 'admin@medipulse.ng',
         username: 'admin',
-        full_name: 'Dr. Kelechi Nwosu',
+        full_name: 'Dr. Yahaya Mayanchi',
         role: 'admin',
         department: 'Administration',
         phone: '+234 802 111 2233'
@@ -567,6 +567,8 @@ function seedInitialData() {
     for (const s of staffList) {
       insStaff.run(s.id, s.email, s.username, passwordHash, s.full_name, s.role, s.department, s.phone, now, now);
     }
+  } else {
+    db.prepare("UPDATE staff_users SET full_name = 'Dr. Yahaya Mayanchi' WHERE id = 'usr_admin_01' AND full_name = 'Dr. Kelechi Nwosu'").run();
   }
 
   // 3. Service Catalog (Comprehensive Medical, Maternity, Diagnostic & Inpatient Services)
