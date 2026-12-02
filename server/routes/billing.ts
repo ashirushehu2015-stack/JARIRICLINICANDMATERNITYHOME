@@ -29,6 +29,10 @@ router.post('/services', requireAuth, requireRoles('accountant', 'admin'), (req:
   const activeVal = is_active !== undefined ? (is_active ? 1 : 0) : 1;
   const existing = db.prepare('SELECT id FROM service_catalog WHERE LOWER(code) = LOWER(?)').get(code) as any;
   if (existing) {
+    if (req.user!.role !== 'admin' && req.user!.role !== 'super_admin') {
+      res.status(403).json({ error: 'Only System/Super Admin can edit existing service tariffs.' });
+      return;
+    }
     db.prepare('UPDATE service_catalog SET name = ?, category = ?, price = ?, description = ?, is_active = ? WHERE id = ?')
       .run(name, category, parseFloat(price), description || null, activeVal, existing.id);
     logAuditEvent({
@@ -89,6 +93,46 @@ router.patch('/services/:id/toggle', requireAuth, requireRoles('accountant', 'ad
   });
 
   res.json({ message: `Service ${newStatus === 1 ? 'activated' : 'deactivated'}.`, is_active: newStatus });
+});
+
+// Update Standard Tariff (System / Super Admin only)
+router.patch('/services/:id/tariff', requireAuth, requireRoles('admin', 'super_admin'), (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+  const { price } = req.body;
+
+  const parsedPrice = Number(price);
+  if (price === undefined || price === null || price === '' || Number.isNaN(parsedPrice) || parsedPrice < 0) {
+    res.status(400).json({ error: 'A valid non-negative tariff price is required.' });
+    return;
+  }
+
+  const srv = db.prepare('SELECT * FROM service_catalog WHERE id = ?').get(id) as any;
+  if (!srv) {
+    res.status(404).json({ error: 'Service not found.' });
+    return;
+  }
+
+  db.prepare('UPDATE service_catalog SET price = ? WHERE id = ?').run(parsedPrice, id);
+
+  logAuditEvent({
+    userId: req.user!.id,
+    userEmail: req.user!.email,
+    userRole: req.user!.role,
+    action: 'UPDATE_SERVICE_TARIFF',
+    entityType: 'service_catalog',
+    entityId: id,
+    outcome: 'SUCCESS',
+    details: {
+      code: srv.code,
+      name: srv.name,
+      previous_price: srv.price,
+      new_price: parsedPrice
+    },
+    ipAddress: req.ip
+  });
+
+  const updated = db.prepare('SELECT * FROM service_catalog WHERE id = ?').get(id);
+  res.json({ message: `Standard tariff updated for ${srv.name}.`, service: updated });
 });
 
 // List Invoices

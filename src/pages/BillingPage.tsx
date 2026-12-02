@@ -21,7 +21,8 @@ import {
   ToggleLeft,
   ToggleRight,
   Filter,
-  Tag
+  Tag,
+  Pencil
 } from 'lucide-react';
 
 interface BillingPageProps {
@@ -40,6 +41,10 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
   const [serviceCategoryFilter, setServiceCategoryFilter] = useState('all');
   const [serviceSearch, setServiceSearch] = useState('');
   const [showAddServiceModal, setShowAddServiceModal] = useState(false);
+  const [editingTariffId, setEditingTariffId] = useState<string | null>(null);
+  const [editingTariffPrice, setEditingTariffPrice] = useState<string>('');
+  const [savingTariff, setSavingTariff] = useState(false);
+  const isSuperAdmin = user.role === 'admin' || user.role === ('super_admin' as any);
   const [newService, setNewService] = useState({
     code: '',
     name: '',
@@ -95,6 +100,40 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
       fetchData();
     } catch (err: any) {
       alert(err.message || 'Failed to toggle service status');
+    }
+  };
+
+  const handleStartEditTariff = (service: any) => {
+    setEditingTariffId(service.id);
+    setEditingTariffPrice(String(service.price ?? ''));
+  };
+
+  const handleCancelEditTariff = () => {
+    setEditingTariffId(null);
+    setEditingTariffPrice('');
+  };
+
+  const handleSaveTariff = async (serviceId: string) => {
+    const parsed = Number(editingTariffPrice);
+    if (editingTariffPrice.trim() === '' || Number.isNaN(parsed) || parsed < 0) {
+      alert('Please enter a valid non-negative tariff amount.');
+      return;
+    }
+
+    setSavingTariff(true);
+    try {
+      const res = await apiRequest(`/api/billing/services/${serviceId}/tariff`, {
+        method: 'PATCH',
+        body: JSON.stringify({ price: parsed })
+      });
+      setMessage({ type: 'success', text: res.message });
+      setEditingTariffId(null);
+      setEditingTariffPrice('');
+      fetchData();
+    } catch (err: any) {
+      alert(err.message || 'Failed to update standard tariff');
+    } finally {
+      setSavingTariff(false);
     }
   };
 
@@ -604,7 +643,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                     <th className="p-3 w-32">Service Code</th>
                     <th className="p-3">Service Name & Description</th>
                     <th className="p-3 w-36">Department</th>
-                    <th className="p-3 w-32 text-right">Standard Tariff</th>
+                    <th className="p-3 w-44 text-right">Standard Tariff</th>
                     <th className="p-3 w-28 text-center">System Status</th>
                     {(user.role === 'admin' || user.role === 'accountant') && (
                       <th className="p-3 w-28 text-center">Action</th>
@@ -663,9 +702,63 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                             </span>
                           </td>
                           <td className="p-3 text-right">
-                            <span className="font-mono font-bold text-slate-900 text-sm">
-                              {formatNGN(s.price)}
-                            </span>
+                            {isSuperAdmin && editingTariffId === s.id ? (
+                              <div className="inline-flex items-center justify-end gap-1.5">
+                                <span className="font-mono font-bold text-slate-500 text-xs">₦</span>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  step="0.01"
+                                  autoFocus
+                                  disabled={savingTariff}
+                                  value={editingTariffPrice}
+                                  onChange={(e) => setEditingTariffPrice(e.target.value)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      handleSaveTariff(s.id);
+                                    } else if (e.key === 'Escape') {
+                                      handleCancelEditTariff();
+                                    }
+                                  }}
+                                  className="w-24 px-2 py-1 border border-teal-500 rounded font-mono font-bold text-right text-xs text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-teal-500/20"
+                                />
+                                <button
+                                  type="button"
+                                  disabled={savingTariff}
+                                  onClick={() => handleSaveTariff(s.id)}
+                                  title="Save tariff"
+                                  className="p-1 rounded bg-teal-600 hover:bg-teal-700 text-white disabled:opacity-50 transition-colors"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={savingTariff}
+                                  onClick={handleCancelEditTariff}
+                                  title="Cancel"
+                                  className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="inline-flex items-center justify-end gap-1.5">
+                                <span className="font-mono font-bold text-slate-900 text-sm">
+                                  {formatNGN(s.price)}
+                                </span>
+                                {isSuperAdmin && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleStartEditTariff(s)}
+                                    title="Edit Standard Tariff (System Admin only)"
+                                    className="p-1 rounded text-slate-400 hover:text-teal-700 hover:bg-teal-50 transition-colors"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            )}
                           </td>
                           <td className="p-3 text-center">
                             {s.is_active === 1 ? (
