@@ -155,13 +155,17 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
               >
                 {/* Header */}
                 <div className="flex items-start gap-3">
-                  <div className="shrink-0 w-16 h-11 rounded-full border-2 border-[#1e2a78] bg-white flex items-center justify-center shadow-xs">
-                    <span className="font-black text-base tracking-tight text-[#d91b7a] leading-none">JCMH</span>
+                  <div className="shrink-0 flex flex-col items-center">
+                    <ClinicLogo variant="icon-only" className="w-14 h-14" />
+                    <span className="font-black text-[10px] tracking-widest text-[#d91b7a] leading-none mt-0.5">JCMH</span>
                   </div>
                   <div className="flex-1 text-center leading-tight">
-                    <h1 className="font-black text-xl sm:text-2xl tracking-tight text-[#1e2a78] uppercase">
+                    <h1 className="font-black text-xl sm:text-2xl tracking-tight text-[#4B2E83] uppercase">
                       {CLINIC_NAME}
                     </h1>
+                    <p className="text-[10px] font-bold tracking-[0.18em] text-[#C7387D] uppercase mt-0.5">
+                      JCMH · CARE FOR MOTHER &amp; CHILD
+                    </p>
                     <p className="text-[11px] font-semibold text-[#1e2a78] mt-0.5">
                       <span className="text-[#d91b7a] font-bold">Address:</span> {CLINIC_ADDRESS}
                     </p>
@@ -264,13 +268,17 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
               >
                 {/* Header */}
                 <div className="flex items-start gap-3">
-                  <div className="shrink-0 w-16 h-11 rounded-full border-2 border-[#1e2a78] bg-white flex items-center justify-center">
-                    <span className="font-black text-base tracking-tight text-[#d91b7a] leading-none">JCMH</span>
+                  <div className="shrink-0 flex flex-col items-center">
+                    <ClinicLogo variant="icon-only" className="w-14 h-14" />
+                    <span className="font-black text-[10px] tracking-widest text-[#d91b7a] leading-none mt-0.5">JCMH</span>
                   </div>
                   <div className="flex-1 text-center leading-tight">
-                    <h1 className="font-black text-xl sm:text-2xl tracking-tight text-[#1e2a78] uppercase">
+                    <h1 className="font-black text-xl sm:text-2xl tracking-tight text-[#4B2E83] uppercase">
                       {CLINIC_NAME}
                     </h1>
+                    <p className="text-[10px] font-bold tracking-[0.18em] text-[#C7387D] uppercase mt-0.5">
+                      JCMH · CARE FOR MOTHER &amp; CHILD
+                    </p>
                     <p className="text-[11px] font-semibold text-[#1e2a78] mt-0.5">
                       <span className="text-[#d91b7a] font-bold">Address:</span> {CLINIC_ADDRESS}
                     </p>
@@ -420,16 +428,15 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
           {documentType === 'prescription' && (
             <div className="border border-slate-300 rounded-lg overflow-hidden bg-white text-slate-900">
               <div className="px-6 pt-5 pb-4">
-                {/* Centered JCMH Green & Gold Emblem */}
+                {/* Centered JCMH Emblem */}
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-16 h-12 rounded-full border-2 border-[#166534] p-0.5 flex items-center justify-center bg-white shadow-xs">
-                    <div className="w-full h-full rounded-full border border-[#c48b32] flex items-center justify-center">
-                      <span className="font-black text-base tracking-tight text-[#c48b32] leading-none">JCMH</span>
-                    </div>
-                  </div>
+                  <ClinicLogo variant="icon-only" className="w-16 h-16" />
                   <h1 className="mt-1.5 font-extrabold text-xl tracking-wide text-[#14532d] uppercase">
                     {CLINIC_NAME}
                   </h1>
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-[#C7387D] uppercase mt-0.5">
+                    JCMH · CARE FOR MOTHER &amp; CHILD
+                  </p>
                 </div>
 
                 {/* Address & Telephone Row with Gold Vertical Divider */}
