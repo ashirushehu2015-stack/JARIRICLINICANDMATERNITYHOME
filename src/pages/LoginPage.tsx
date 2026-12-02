@@ -161,7 +161,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
           <div className="hidden md:flex items-center gap-1.5 text-blue-300/80 text-[11px] pl-3 border-l border-blue-900/60 font-sans">
             <MapPin className="w-3 h-3 text-[#FFC72C]" />
-            <span>Sabon Fegi, Mayanchi</span>
+            <span>Opp. Old Mayanchi PHC, Sabon Fegi, Mayanchi, Maru LGA, Zamfara State</span>
           </div>
         </div>
 
@@ -228,9 +228,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 </div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-xl bg-blue-950/70 border border-blue-700/50 backdrop-blur-xs">
-                <div className="text-sm sm:text-base font-bold text-[#FFC72C]">Sabon Fegi</div>
+                <div className="text-sm sm:text-base font-bold text-[#FFC72C]">Mayanchi</div>
                 <div className="text-[9px] sm:text-[10px] text-blue-200 uppercase tracking-wider font-medium">
-                  Mayanchi
+                  Maru LGA, Zamfara
                 </div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-xl bg-blue-950/70 border border-blue-700/50 backdrop-blur-xs">
@@ -272,7 +272,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             <div className="flex items-center gap-1.5">
               <Building className="w-3.5 h-3.5 text-[#FFC72C] shrink-0" />
               <span className="font-semibold text-white tracking-wide uppercase font-mono text-[10px] sm:text-[11px]">
-                SABON FEGI, MAYANCHI
+                OPP. OLD MAYANCHI PHC, SABON FEGI, MAYANCHI, MARU LGA, ZAMFARA STATE
               </span>
             </div>
             
@@ -280,6 +280,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
               <Phone className="w-3 h-3 text-[#FFC72C]" />
               <a href="tel:08089608332" className="hover:text-[#FFC72C] transition-colors text-white font-bold">
                 08089608332
+              </a>
+              <span className="text-blue-400">·</span>
+              <a href="tel:070842734881" className="hover:text-[#FFC72C] transition-colors text-white font-bold">
+                070842734881
               </a>
             </div>
           </div>

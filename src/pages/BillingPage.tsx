@@ -68,8 +68,9 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
   const [openVisits, setOpenVisits] = useState<any[]>([]);
   const [autoGenVisitId, setAutoGenVisitId] = useState('');
 
-  // Print receipt modal
+  // Print receipt / invoice modal
   const [printDoc, setPrintDoc] = useState<any>(null);
+  const [printDocType, setPrintDocType] = useState<'receipt' | 'invoice'>('receipt');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const fetchData = async () => {
@@ -189,6 +190,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
       fetchData();
 
       // Offer to print receipt
+      setPrintDocType('receipt');
       setPrintDoc({
         payment_no: res.payment_no,
         invoice_no: selectedInvoice.invoice_no,
@@ -198,6 +200,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
         payment_method: payMethod,
         transaction_reference: txRef,
         cashier_name: user.full_name,
+        created_at: new Date().toISOString(),
         items: selectedInvoice.items
       });
     } catch (err: any) {
@@ -358,10 +361,22 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                           )}
                         </div>
 
+                        <button
+                          onClick={() => {
+                            setPrintDocType('invoice');
+                            setPrintDoc(inv);
+                          }}
+                          className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg border border-slate-300 flex items-center gap-1.5 cursor-pointer"
+                          title="Print Official Cash/Credit Invoice"
+                        >
+                          <Printer className="w-3.5 h-3.5" />
+                          <span>Print Invoice</span>
+                        </button>
+
                         {!isPaid && (
                           <button
                             onClick={() => handleOpenPayment(inv)}
-                            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow-xs flex items-center gap-1.5"
+                            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow-xs flex items-center gap-1.5 cursor-pointer"
                           >
                             <CreditCard className="w-3.5 h-3.5" />
                             <span>Collect Payment</span>
@@ -408,6 +423,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                         <button
                           onClick={() => {
                             const lastP = inv.payments![0];
+                            setPrintDocType('receipt');
                             setPrintDoc({
                               payment_no: lastP.payment_no,
                               invoice_no: inv.invoice_no,
@@ -417,6 +433,7 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
                               payment_method: lastP.payment_method,
                               transaction_reference: lastP.transaction_reference,
                               cashier_name: lastP.cashier_name,
+                              created_at: lastP.created_at,
                               items: inv.items
                             });
                           }}
@@ -1062,11 +1079,11 @@ export const BillingPage: React.FC<BillingPageProps> = ({ user }) => {
         </div>
       )}
 
-      {/* Official Receipt Print Modal */}
+      {/* Official Receipt / Invoice Print Modal */}
       {printDoc && (
         <PrintDocumentModal
-          title="Official Clinic Revenue Receipt"
-          documentType="receipt"
+          title={printDocType === 'invoice' ? 'Official Cash/Credit Invoice' : 'Official Cash Receipt'}
+          documentType={printDocType}
           data={printDoc}
           onClose={() => setPrintDoc(null)}
         />

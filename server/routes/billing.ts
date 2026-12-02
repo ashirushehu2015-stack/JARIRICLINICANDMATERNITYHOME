@@ -142,7 +142,7 @@ router.get('/invoices', requireAuth, (req: AuthRequest, res: Response) => {
   const visitId = req.query.visitId as string;
 
   let sql = `
-    SELECT inv.*, p.patient_no, p.full_name as patient_name, p.phone as patient_phone,
+    SELECT inv.*, p.patient_no, p.full_name as patient_name, p.phone as patient_phone, p.address as patient_address,
            u.full_name as generated_by_name, v.visit_no
     FROM invoices inv
     JOIN patients p ON p.id = inv.patient_id

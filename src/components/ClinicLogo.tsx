@@ -61,7 +61,7 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
             JARIRI <span className="text-[#0047AB] font-bold">CLINIC & MATERNITY HOME</span>
           </div>
           <div className="text-[10px] text-slate-500 font-medium tracking-wide">
-            Sabon Fegi, Mayanchi
+            Opp. Old Mayanchi PHC, Sabon Fegi, Mayanchi, Zamfara State
           </div>
         </div>
       </div>
@@ -550,7 +550,7 @@ export const ClinicLogo: React.FC<ClinicLogoProps> = ({
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#FFC72C] shrink-0 animate-pulse" />
           <span className="font-bold tracking-wide uppercase font-mono text-white">
-            SABON FEGI, MAYANCHI
+            OPP. OLD MAYANCHI PHC, SABON FEGI, MAYANCHI, MARU LGA, ZAMFARA STATE
           </span>
         </div>
 

@@ -37,7 +37,7 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
                 Jariri Clinical Services &amp; Facility Directory
               </h2>
               <p className="text-xs text-blue-200">
-                Sabon Fegi, Mayanchi · 24/7 Operational Facility
+                Opp. Old Mayanchi PHC, Sabon Fegi Area, Mayanchi, Maru LGA, Zamfara State · 24/7 Operational Facility
               </p>
             </div>
           </div>
@@ -69,6 +69,12 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
                 className="px-3.5 py-1.5 rounded-lg bg-[#FFC72C] hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono shadow-sm transition-all"
               >
                 08089608332
+              </a>
+              <a
+                href="tel:070842734881"
+                className="px-3.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 border border-blue-600 text-white font-bold text-xs font-mono shadow-sm transition-all"
+              >
+                070842734881
               </a>
             </div>
           </div>
@@ -162,7 +168,7 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
               <MapPin className="w-5 h-5 text-[#FFC72C] shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs font-bold text-white uppercase tracking-wider">Facility Address</div>
-                <div className="text-xs text-slate-200 mt-0.5">Sabon Fegi, Mayanchi, Nigeria</div>
+                <div className="text-xs text-slate-200 mt-0.5">Opp. Old Mayanchi PHC, Sabon Fegi Area, Mayanchi, Maru Local Govt. Zamfara State</div>
                 <div className="text-[11px] text-slate-400 mt-1">Dedicated emergency entrance &amp; ambulance bay</div>
               </div>
             </div>

@@ -469,10 +469,10 @@ function seedInitialData() {
   const settingsCount = db.prepare('SELECT COUNT(*) as c FROM clinic_settings').get() as { c: number };
   if (settingsCount.c === 0) {
     const defaultSettings: [string, string][] = [
-      ['clinic_name', 'JARIRI CLINIC AND MATERNITY HOME'],
-      ['clinic_phone', '08089608332'],
+      ['clinic_name', 'JARIRI CLINIC & MATERNITY HOME'],
+      ['clinic_phone', '08089608332, 070842734881'],
       ['clinic_email', 'info@jaririclinic.ng'],
-      ['clinic_address', 'SABON FEGI, MAYANCHI'],
+      ['clinic_address', 'Opp. Old Mayanchi PHC, Sabon Fegi Area, Mayanchi, Maru Local Govt. Zamfara State'],
       ['currency_code', 'NGN'],
       ['currency_symbol', '₦'],
       ['timezone', 'Africa/Lagos'],
@@ -485,10 +485,10 @@ function seedInitialData() {
       ins.run(k, v, now);
     }
   } else {
-    db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name' AND value = 'AL-EMAN CLINIC AND MATERNITY HOME'").run();
-    db.prepare("UPDATE clinic_settings SET value = 'SABON FEGI, MAYANCHI' WHERE key = 'clinic_address' AND value = 'NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC & MATERNITY HOME' WHERE key = 'clinic_name' AND value IN ('AL-EMAN CLINIC AND MATERNITY HOME', 'JARIRI CLINIC AND MATERNITY HOME')").run();
+    db.prepare("UPDATE clinic_settings SET value = 'Opp. Old Mayanchi PHC, Sabon Fegi Area, Mayanchi, Maru Local Govt. Zamfara State' WHERE key = 'clinic_address' AND value IN ('NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE', 'SABON FEGI, MAYANCHI')").run();
     db.prepare("UPDATE clinic_settings SET value = 'info@jaririclinic.ng' WHERE key = 'clinic_email' AND value = 'info@alemanclinic.ng'").run();
-    db.prepare("UPDATE clinic_settings SET value = '08089608332' WHERE key = 'clinic_phone' AND value = '08069452164, 07066694834'").run();
+    db.prepare("UPDATE clinic_settings SET value = '08089608332, 070842734881' WHERE key = 'clinic_phone' AND value IN ('08069452164, 07066694834', '08089608332')").run();
   }
 
   // 2. Initial Staff Users (Real credentials hashed with bcrypt)
