@@ -85,23 +85,6 @@ export default function App() {
     setActiveVisit(null);
   };
 
-  // Role switcher handler for instant testing
-  const handleSwitchUser = async (username: string) => {
-    try {
-      const res = await apiRequest('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ identifier: username, password: 'ClinicPass@2026' })
-      });
-      localStorage.setItem('clinic_auth_token', res.token);
-      localStorage.setItem('clinic_staff_user', JSON.stringify(res.user));
-      setCurrentUser(res.user);
-      setCurrentTab('dashboard');
-      setActiveVisit(null);
-    } catch (err: any) {
-      alert(`Could not switch user: ${err.message}`);
-    }
-  };
-
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
     setPwdError(null);
@@ -144,7 +127,6 @@ export default function App() {
       <Header
         user={currentUser}
         onLogout={handleLogout}
-        onSwitchUser={handleSwitchUser}
       />
 
       <div className="flex-1 flex overflow-hidden">
