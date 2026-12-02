@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Printer, X } from 'lucide-react';
 import { formatNGN, formatDateTime } from '../lib/api';
 import { ClinicLogo } from './ClinicLogo';
@@ -104,35 +105,11 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
 
   const dateParts = splitDateParts(data?.created_at || data?.date);
 
-  return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 print:p-0 print:bg-white print:static print:inset-auto">
-      <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col print:border-none print:shadow-none print:max-h-none print:max-w-none">
-
-        {/* Modal Top Actions (Hidden in print) */}
-        <div className="flex items-center justify-between p-4 border-b border-slate-200 print:hidden">
-          <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print Document</span>
-            </button>
-            <button
-              onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Document Printable Sheet */}
-        <div
-          className="p-6 overflow-y-auto print:p-0 text-slate-800 text-xs font-sans print:text-black"
-          style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' } as React.CSSProperties}
-        >
+  const printableSheet = (
+    <div
+      className="text-slate-800 text-xs font-sans print:text-black"
+      style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' } as React.CSSProperties}
+    >
 
           {/* ============================================================== */}
           {/* 1. OFFICIAL CASH RECEIPT (JCMH NAVY & MAGENTA STATIONERY)      */}
@@ -462,22 +439,22 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
                 </div>
 
                 {/* Our Ref / Your Ref / Date Line */}
-                <div className="mt-3 grid grid-cols-3 gap-3 text-xs pt-1">
-                  <div className="flex items-baseline gap-1">
+                <div className="mt-3 grid grid-cols-3 gap-4 text-xs pt-1">
+                  <div className="flex items-baseline gap-1.5">
                     <span className="italic font-semibold text-slate-700 shrink-0">Our Ref:</span>
-                    <span className="flex-1 border-b border-slate-500 font-mono font-bold text-[#14532d] px-1">
+                    <span className="flex-1 border-b border-slate-500 font-mono font-bold text-[#14532d] px-1 whitespace-nowrap">
                       {data.prescription_no || 'RX-2026-0001'}
                     </span>
                   </div>
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex items-baseline gap-1.5">
                     <span className="italic font-semibold text-slate-700 shrink-0">Your Ref:</span>
-                    <span className="flex-1 border-b border-slate-500 font-mono font-semibold text-slate-800 px-1">
+                    <span className="flex-1 border-b border-slate-500 font-mono font-semibold text-slate-800 px-1 whitespace-nowrap">
                       {data.patient_no || '—'}
                     </span>
                   </div>
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex items-baseline gap-1.5">
                     <span className="italic font-semibold text-slate-700 shrink-0">Date:</span>
-                    <span className="flex-1 border-b border-slate-500 font-mono font-semibold text-slate-800 px-1">
+                    <span className="flex-1 border-b border-slate-500 font-mono font-semibold text-slate-800 px-1 whitespace-nowrap">
                       {dateParts.formatted}
                     </span>
                   </div>
@@ -525,14 +502,14 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
                 </table>
 
                 {/* Signature Row */}
-                <div className="mt-6 flex justify-between items-end text-xs">
-                  <div className="text-center w-52">
+                <div className="mt-8 flex justify-between items-end gap-12 text-xs">
+                  <div className="text-center w-56">
                     <div className="font-semibold text-slate-800 pb-0.5">{data.doctor_name}</div>
                     <div className="border-t border-slate-400 pt-0.5 font-bold text-[#14532d]">
                       Prescribing Clinician Signature
                     </div>
                   </div>
-                  <div className="text-center w-48">
+                  <div className="text-center w-52">
                     <div className="pb-0.5 text-transparent select-none">.</div>
                     <div className="border-t border-slate-400 pt-0.5 font-bold text-[#14532d]">
                       Pharmacist Stamp / Sign
@@ -708,9 +685,48 @@ export const PrintDocumentModal: React.FC<PrintDocumentModalProps> = ({
               </div>
             </>
           )}
+    </div>
+  );
 
+  return (
+    <>
+      <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 print:hidden">
+        <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col">
+          {/* Modal Top Actions */}
+          <div className="flex items-center justify-between p-4 border-b border-slate-200">
+            <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handlePrint}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg transition-colors cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print Document</span>
+              </button>
+              <button
+                onClick={onClose}
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* On-Screen Document Preview */}
+          <div className="p-6 overflow-y-auto">
+            {printableSheet}
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* Dedicated Full-Page Print Portal (only visible when printing) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <div id="jcmh-print-portal" className="hidden print:block w-full bg-white">
+            {printableSheet}
+          </div>,
+          document.body
+        )}
+    </>
   );
 };
