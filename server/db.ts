@@ -1,4 +1,4 @@
-import { DatabaseSync } from 'node:sqlite';
+import Database from 'libsql';
 import path from 'node:path';
 import fs from 'node:fs';
 import bcrypt from 'bcryptjs';
@@ -14,12 +14,34 @@ if (!fs.existsSync(BACKUPS_DIR)) {
 }
 
 export const DB_PATH = path.join(DATA_DIR, 'clinic.db');
-export const db = new DatabaseSync(DB_PATH);
 
-// Enforce foreign key constraints and enable WAL mode for high concurrency
+const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
+const tursoAuthToken = process.env.TURSO_AUTH_TOKEN?.trim();
+export const isTursoEnabled = Boolean(tursoUrl);
+
+export const db: Database.Database = isTursoEnabled
+  ? new Database(DB_PATH, {
+      syncUrl: tursoUrl,
+      authToken: tursoAuthToken,
+      readYourWrites: true,
+      syncPeriod: 60
+    } as any)
+  : new Database(DB_PATH);
+
+if (isTursoEnabled) {
+  console.log(`[DB] Connected to Turso Cloud with local replica at ${DB_PATH}`);
+  db.sync();
+  console.log('[DB] Initial Turso sync complete.');
+} else {
+  console.log(`[DB] Running in local SQLite mode at ${DB_PATH}`);
+}
+
+// Enforce foreign key constraints and enable WAL mode for local SQLite
 db.exec('PRAGMA foreign_keys = ON;');
-db.exec('PRAGMA journal_mode = WAL;');
-db.exec('PRAGMA synchronous = NORMAL;');
+if (!isTursoEnabled) {
+  db.exec('PRAGMA journal_mode = WAL;');
+  db.exec('PRAGMA synchronous = NORMAL;');
+}
 
 export function queryGet<T = any>(sql: string, ...params: any[]): T | undefined {
   return (db.prepare(sql) as any).get(...params);
@@ -463,10 +485,10 @@ function seedInitialData() {
       ins.run(k, v, now);
     }
   } else {
-    db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name'").run();
-    db.prepare("UPDATE clinic_settings SET value = 'SABON FEGI, MAYANCHI' WHERE key = 'clinic_address'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name' AND value = 'AL-EMAN CLINIC AND MATERNITY HOME'").run();
+    db.prepare("UPDATE clinic_settings SET value = 'SABON FEGI, MAYANCHI' WHERE key = 'clinic_address' AND value = 'NO. 19 GULMA ROAD, ARGUNGU, KEBBI STATE'").run();
     db.prepare("UPDATE clinic_settings SET value = 'info@jaririclinic.ng' WHERE key = 'clinic_email' AND value = 'info@alemanclinic.ng'").run();
-    db.prepare("UPDATE clinic_settings SET value = '08089608332' WHERE key = 'clinic_phone'").run();
+    db.prepare("UPDATE clinic_settings SET value = '08089608332' WHERE key = 'clinic_phone' AND value = '08069452164, 07066694834'").run();
   }
 
   // 2. Initial Staff Users (Real credentials hashed with bcrypt)

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -6,7 +7,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
 
-import { initDatabase } from './server/db.js';
+import { initDatabase, isTursoEnabled } from './server/db.js';
 import authRouter from './server/routes/auth.js';
 import staffRouter from './server/routes/staff.js';
 import patientsRouter from './server/routes/patients.js';
@@ -60,7 +61,11 @@ app.use('/api/settings', settingsRouter);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    database: isTursoEnabled ? 'turso-cloud' : 'local-sqlite',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // Front-end Vite Dev Integration or Production Static Assets
