@@ -156,7 +156,7 @@ router.post('/invoices/auto-generate', requireAuth, requireRoles('accountant', '
   }
 
   // Check if invoice already exists for this visit
-  const existingInv = db.prepare('SELECT * FROM invoices WHERE visit_id = ? AND status != "reversed"').get(visit_id) as any;
+  const existingInv = db.prepare("SELECT * FROM invoices WHERE visit_id = ? AND status != 'reversed'").get(visit_id) as any;
   if (existingInv) {
     res.json({ message: 'Invoice already exists for this visit.', invoice: existingInv });
     return;
@@ -165,7 +165,7 @@ router.post('/invoices/auto-generate', requireAuth, requireRoles('accountant', '
   const itemsToBill: Array<{ type: string; refId: string; description: string; qty: number; unitPrice: number; total: number }> = [];
 
   // 1. General Consultation fee
-  const consultService = db.prepare('SELECT * FROM service_catalog WHERE code = "CONS-GP"').get() as any;
+  const consultService = db.prepare("SELECT * FROM service_catalog WHERE code = 'CONS-GP'").get() as any;
   if (consultService) {
     itemsToBill.push({
       type: 'service',
@@ -178,7 +178,7 @@ router.post('/invoices/auto-generate', requireAuth, requireRoles('accountant', '
   }
 
   // 2. Triage fee
-  const triageService = db.prepare('SELECT * FROM service_catalog WHERE code = "TRIAGE-STD"').get() as any;
+  const triageService = db.prepare("SELECT * FROM service_catalog WHERE code = 'TRIAGE-STD'").get() as any;
   if (triageService) {
     itemsToBill.push({
       type: 'service',

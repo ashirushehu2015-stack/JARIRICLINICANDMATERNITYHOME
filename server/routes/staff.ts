@@ -194,23 +194,23 @@ router.get('/audit-logs', requireAuth, requireRoles('admin', 'manager'), (req: A
 
   if (category && category !== 'all') {
     if (category === 'auth' || category === 'login' || category === 'logins') {
-      sqlWhere += ' AND (a.action LIKE "AUTH_%" OR a.action LIKE "%LOGIN%" OR a.action LIKE "%LOGOUT%")';
+      sqlWhere += " AND (a.action LIKE 'AUTH_%' OR a.action LIKE '%LOGIN%' OR a.action LIKE '%LOGOUT%')";
     } else if (category === 'passwords' || category === 'password') {
-      sqlWhere += ' AND (a.action LIKE "%PASSWORD%" OR a.action LIKE "%CREDENTIAL%")';
+      sqlWhere += " AND (a.action LIKE '%PASSWORD%' OR a.action LIKE '%CREDENTIAL%')";
     } else if (category === 'modifications' || category === 'data_modifications') {
-      sqlWhere += ' AND (a.action LIKE "%UPDATED%" OR a.action LIKE "%MODIFIED%" OR a.action LIKE "%AMENDED%" OR a.action LIKE "%MERGED%" OR a.action LIKE "%ADJUSTMENT%" OR a.action LIKE "%REFUND%" OR a.action LIKE "CLINIC_%")';
+      sqlWhere += " AND (a.action LIKE '%UPDATED%' OR a.action LIKE '%MODIFIED%' OR a.action LIKE '%AMENDED%' OR a.action LIKE '%MERGED%' OR a.action LIKE '%ADJUSTMENT%' OR a.action LIKE '%REFUND%' OR a.action LIKE 'CLINIC_%')";
     } else if (category === 'staff') {
-      sqlWhere += ' AND (a.action LIKE "STAFF_%" OR a.entity_type = "staff_user")';
+      sqlWhere += " AND (a.action LIKE 'STAFF_%' OR a.entity_type = 'staff_user')";
     } else if (category === 'patients') {
-      sqlWhere += ' AND (a.action LIKE "PATIENT_%" OR a.entity_type = "patient")';
+      sqlWhere += " AND (a.action LIKE 'PATIENT_%' OR a.entity_type = 'patient')";
     } else if (category === 'clinical') {
-      sqlWhere += ' AND (a.action LIKE "CONSULTATION_%" OR a.action LIKE "CLINICAL_%" OR a.action LIKE "VITALS_%")';
+      sqlWhere += " AND (a.action LIKE 'CONSULTATION_%' OR a.action LIKE 'CLINICAL_%' OR a.action LIKE 'VITALS_%')";
     } else if (category === 'pharmacy') {
-      sqlWhere += ' AND (a.action LIKE "PRESCRIPTION_%" OR a.action LIKE "STOCK_%" OR a.action LIKE "MEDICINE_%")';
+      sqlWhere += " AND (a.action LIKE 'PRESCRIPTION_%' OR a.action LIKE 'STOCK_%' OR a.action LIKE 'MEDICINE_%')";
     } else if (category === 'billing') {
-      sqlWhere += ' AND (a.action LIKE "INVOICE_%" OR a.action LIKE "PAYMENT_%" OR a.action LIKE "REFUND_%")';
+      sqlWhere += " AND (a.action LIKE 'INVOICE_%' OR a.action LIKE 'PAYMENT_%' OR a.action LIKE 'REFUND_%')";
     } else if (category === 'system') {
-      sqlWhere += ' AND (a.action LIKE "SYSTEM_%" OR a.action LIKE "DATABASE_%" OR a.action LIKE "BACKUP_%" OR a.action LIKE "CLINIC_%")';
+      sqlWhere += " AND (a.action LIKE 'SYSTEM_%' OR a.action LIKE 'DATABASE_%' OR a.action LIKE 'BACKUP_%' OR a.action LIKE 'CLINIC_%')";
     }
   }
 
