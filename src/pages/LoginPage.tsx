@@ -170,12 +170,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           {/* Emergency Hotlines */}
           <div className="hidden sm:flex items-center gap-2 text-[11px]">
             <a
-              href="tel:08069452164"
+              href="tel:08089608332"
               className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-950/80 border border-blue-700/50 text-[#FFC72C] hover:bg-blue-900 transition-colors font-mono"
               title="Click to dial 24/7 admission line"
             >
               <Phone className="w-2.5 h-2.5 text-[#FFC72C]" />
-              <span>08069452164</span>
+              <span>08089608332</span>
             </a>
           </div>
 
@@ -278,12 +278,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             
             <div className="flex items-center gap-2 font-mono text-[11px]">
               <Phone className="w-3 h-3 text-[#FFC72C]" />
-              <a href="tel:08069452164" className="hover:text-[#FFC72C] transition-colors text-white font-bold">
-                08069452164
-              </a>
-              <span className="text-blue-400">·</span>
-              <a href="tel:07066694834" className="hover:text-[#FFC72C] transition-colors text-white font-bold">
-                07066694834
+              <a href="tel:08089608332" className="hover:text-[#FFC72C] transition-colors text-white font-bold">
+                08089608332
               </a>
             </div>
           </div>

@@ -448,7 +448,7 @@ function seedInitialData() {
   if (settingsCount.c === 0) {
     const defaultSettings: [string, string][] = [
       ['clinic_name', 'JARIRI CLINIC AND MATERNITY HOME'],
-      ['clinic_phone', '08069452164, 07066694834'],
+      ['clinic_phone', '08089608332'],
       ['clinic_email', 'info@jaririclinic.ng'],
       ['clinic_address', 'SABON FEGI, MAYANCHI'],
       ['currency_code', 'NGN'],
@@ -466,7 +466,7 @@ function seedInitialData() {
     db.prepare("UPDATE clinic_settings SET value = 'JARIRI CLINIC AND MATERNITY HOME' WHERE key = 'clinic_name'").run();
     db.prepare("UPDATE clinic_settings SET value = 'SABON FEGI, MAYANCHI' WHERE key = 'clinic_address'").run();
     db.prepare("UPDATE clinic_settings SET value = 'info@jaririclinic.ng' WHERE key = 'clinic_email' AND value = 'info@alemanclinic.ng'").run();
-    db.prepare("UPDATE clinic_settings SET value = '08069452164, 07066694834' WHERE key = 'clinic_phone'").run();
+    db.prepare("UPDATE clinic_settings SET value = '08089608332' WHERE key = 'clinic_phone'").run();
   }
 
   // 2. Initial Staff Users (Real credentials hashed with bcrypt)

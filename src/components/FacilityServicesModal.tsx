@@ -65,16 +65,10 @@ export const FacilityServicesModal: React.FC<FacilityServicesModalProps> = ({ is
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="tel:08069452164"
+                href="tel:08089608332"
                 className="px-3.5 py-1.5 rounded-lg bg-[#FFC72C] hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono shadow-sm transition-all"
               >
-                08069452164
-              </a>
-              <a
-                href="tel:07066694834"
-                className="px-3.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 border border-blue-600 text-white font-bold text-xs font-mono shadow-sm transition-all"
-              >
-                07066694834
+                08089608332
               </a>
             </div>
           </div>

@@ -143,7 +143,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, role 
         </p>
         <div className="pt-2 border-t border-slate-800/70 text-[10px] text-slate-400 space-y-0.5 text-center">
           <div className="font-medium text-slate-300">© Jariri Clinic &amp; Maternity Home</div>
-          <div className="text-[9px] text-slate-400">Tel: 08069452164 · 07066694834</div>
+          <div className="text-[9px] text-slate-400">Tel: 08089608332</div>
         </div>
       </div>
     </aside>
